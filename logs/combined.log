@@ -1,0 +1,32 @@
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"::1 - - [13/Dec/2026:05:10:05 +0000] \"GET / HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"::1 - - [13/Dec/2026:05:10:17 +0000] \"GET / HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"hello World","service":"backend practise"}
+{"level":"info","message":"user regeistered Successfully abdullah@example.com","service":"backend practise"}
+{"level":"info","message":"user regeistered Successfully abdullah@example.com","service":"backend practise"}
+{"level":"info","message":"user regeistered Successfully abdullah@example.com","service":"backend practise"}
+{"level":"info","message":"User registered successfully: abdullah@example.com","service":"backend practise"}
+{"level":"info","message":"User registered successfully: abdullah@example.com","service":"backend practise"}
+{"level":"info","message":"User registered successfully: abdullah@example.com","service":"backend practise"}
+{"level":"info","message":"User registered successfully: abdullah@mple.com","service":"backend practise"}
+{"level":"info","message":"User registered successfully: haidersultan@mple.com","service":"backend practise"}
+{"level":"info","message":"User logged in successfully: haidersultan@mple.com","service":"backend practise"}
+{"level":"info","message":"User logged in successfully: haidersultan@mple.com","service":"backend practise"}
+{"level":"info","message":"User logged out successfully","service":"backend practise"}
+{"level":"info","message":"User logged in successfully: haidersultan@mple.com","service":"backend practise"}
+{"level":"info","message":"User logged out successfully","service":"backend practise"}
