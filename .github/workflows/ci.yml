@@ -34,3 +34,5 @@ jobs:
 
             - name: Build Docker image
               run: docker build -t backend-practice .
+            - name: Run Docker container
+              run: docker run -d -p 3000:3000 --name backend-container backend-practice
