@@ -5,6 +5,7 @@ import morgan from "morgan";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.route.js";
+import securityMiddleware from "./middlewers/security.middlewere.js"
 const app = express();
 
 
@@ -14,6 +15,8 @@ app.use(express.urlencoded({ extended:true}))
 app.use(morgan(":method :url :status :response-time ms"));
 app.use(cors())
 app.use(cookieParser())
+app.use(securityMiddleware);
+
 
 
 

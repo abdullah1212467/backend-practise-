@@ -7,14 +7,13 @@ import {signupSchema, loginSchema} from "../validation/auth.validation.js";
 import db from "../configs/database.js";
 import { users } from "../model/user.model.js";
 import { setCookie, clearCookie } from "../utility/cookie.js";
-
+import { formatValidationError } from "../utility/formate.js";
 // SIGNUP
 
 export const signup = async (req, res) => {
     try {
         // Validate request body
         const validation = signupSchema.safeParse(req.body);
-
         if (!validation.success) {
             return res.status(400).json({
                 success: false,
@@ -112,7 +111,7 @@ export const login = async (req, res) => {
     try {
         // Validate request body
         const validation = loginSchema.safeParse(req.body);
-
+        console.log("Validation Result:", validation); // Debugging l
         if (!validation.success) {
             return res.status(400).json({
                 success: false,
@@ -120,7 +119,6 @@ export const login = async (req, res) => {
                 details: formatValidationError(validation.error)
             });
         }
-
         const { email, password } = validation.data;
 
         // Find user
