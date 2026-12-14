@@ -1,4 +1,3 @@
-
 import arcjet, { shield, detectBot } from "@arcjet/node";
 
 const aj = arcjet({
@@ -7,7 +6,7 @@ const aj = arcjet({
     rules: [
         // Protect against common attacks
         shield({
-            mode: "LIVE"
+            mode: "LIVE",
         }),
 
         // Detect and allow trusted bot categories
@@ -18,10 +17,10 @@ const aj = arcjet({
                 "CATEGORY:SEARCH_ENGINE",
                 "CATEGORY:PREVIEW",
                 "CATEGORY:MONITOR",
-                "CATEGORY:WEBHOOK"
-            ]
-        })
-    ]
+                "CATEGORY:WEBHOOK",
+            ],
+        }),
+    ],
 });
 
 export default aj;

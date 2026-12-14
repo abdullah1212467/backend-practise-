@@ -1,11 +1,10 @@
-
 export const setCookie = (res, name, token) => {
     res.cookie(name, token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
         maxAge: 15 * 60 * 1000,
-        path: "/"
+        path: "/",
     });
 };
 
@@ -14,6 +13,6 @@ export const clearCookie = (res, name) => {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
-        path: "/"
+        path: "/",
     });
 };

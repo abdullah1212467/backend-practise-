@@ -1,9 +1,8 @@
-
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { eq } from "drizzle-orm";
-import logger  from "../configs/loger.js";
-import {signupSchema, loginSchema} from "../validation/auth.validation.js";
+import logger from "../configs/loger.js";
+import { signupSchema, loginSchema } from "../validation/auth.validation.js";
 import db from "../configs/database.js";
 import { users } from "../model/user.model.js";
 import { setCookie, clearCookie } from "../utility/cookie.js";
@@ -18,7 +17,7 @@ export const signup = async (req, res) => {
             return res.status(400).json({
                 success: false,
                 message: "Validation Failed",
-                details: formatValidationError(validation.error)
+                details: formatValidationError(validation.error),
             });
         }
 
@@ -34,7 +33,7 @@ export const signup = async (req, res) => {
         if (existingUser) {
             return res.status(409).json({
                 success: false,
-                message: "Email already registered"
+                message: "Email already registered",
             });
         }
 
@@ -47,13 +46,13 @@ export const signup = async (req, res) => {
             .values({
                 name,
                 email,
-                password: hashedPassword
+                password: hashedPassword,
             })
             .returning({
                 id: users.id,
                 name: users.name,
                 email: users.email,
-                role: users.role
+                role: users.role,
             });
 
         // Check JWT secret
@@ -65,12 +64,12 @@ export const signup = async (req, res) => {
         const token = jwt.sign(
             {
                 id: newUser.id,
-                role: newUser.role
+                role: newUser.role,
             },
             process.env.JWT_SECRET,
             {
-                expiresIn: process.env.JWT_EXPIRES_IN || "15m"
-            }
+                expiresIn: process.env.JWT_EXPIRES_IN || "15m",
+            },
         );
 
         // Set cookie
@@ -81,16 +80,14 @@ export const signup = async (req, res) => {
         return res.status(201).json({
             success: true,
             message: "User registered successfully",
-            user: newUser
+            user: newUser,
         });
-
     } catch (error) {
-
         // Handle duplicate email constraint
         if (error.code === "23505" || error.cause?.code === "23505") {
             return res.status(409).json({
                 success: false,
-                message: "Email already registered"
+                message: "Email already registered",
             });
         }
 
@@ -98,12 +95,10 @@ export const signup = async (req, res) => {
 
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
+            message: "Internal server error",
         });
     }
 };
-
-
 
 // LOGIN
 
@@ -116,7 +111,7 @@ export const login = async (req, res) => {
             return res.status(400).json({
                 success: false,
                 message: "Validation Failed",
-                details: formatValidationError(validation.error)
+                details: formatValidationError(validation.error),
             });
         }
         const { email, password } = validation.data;
@@ -131,20 +126,17 @@ export const login = async (req, res) => {
         if (!user) {
             return res.status(401).json({
                 success: false,
-                message: "Invalid email or password"
+                message: "Invalid email or password",
             });
         }
 
         // Compare password
-        const isPasswordValid = await bcrypt.compare(
-            password,
-            user.password
-        );
+        const isPasswordValid = await bcrypt.compare(password, user.password);
 
         if (!isPasswordValid) {
             return res.status(401).json({
                 success: false,
-                message: "Invalid email or password"
+                message: "Invalid email or password",
             });
         }
 
@@ -157,12 +149,12 @@ export const login = async (req, res) => {
         const token = jwt.sign(
             {
                 id: user.id,
-                role: user.role
+                role: user.role,
             },
             process.env.JWT_SECRET,
             {
-                expiresIn: process.env.JWT_EXPIRES_IN || "15m"
-            }
+                expiresIn: process.env.JWT_EXPIRES_IN || "15m",
+            },
         );
 
         // Set authentication cookie
@@ -177,22 +169,18 @@ export const login = async (req, res) => {
                 id: user.id,
                 name: user.name,
                 email: user.email,
-                role: user.role
-            }
+                role: user.role,
+            },
         });
-
     } catch (error) {
-
         logger.error("Login Error:", error);
 
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
+            message: "Internal server error",
         });
     }
 };
-
-
 
 // LOGOUT
 
@@ -205,16 +193,14 @@ export const logout = async (req, res) => {
 
         return res.status(200).json({
             success: true,
-            message: "Logout successful"
+            message: "Logout successful",
         });
-
     } catch (error) {
         logger.error("Logout Error:", error);
 
         return res.status(500).json({
             success: false,
-            message: "Internal server error"
+            message: "Internal server error",
         });
     }
 };
-

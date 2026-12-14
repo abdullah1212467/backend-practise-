@@ -1,24 +1,19 @@
 import express from "express";
-import logger from "./configs/loger.js";
 import helmet from "helmet";
 import morgan from "morgan";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.route.js";
-import securityMiddleware from "./middlewers/security.middlewere.js"
+import securityMiddleware from "./middlewers/security.middlewere.js";
 const app = express();
 
-
 app.use(helmet());
-app.use(express.json())
-app.use(express.urlencoded({ extended:true}))
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(morgan(":method :url :status :response-time ms"));
-app.use(cors())
-app.use(cookieParser())
+app.use(cors());
+app.use(cookieParser());
 app.use(securityMiddleware);
-
-
-
 
 app.use("/api/auth", authRouter);
 
@@ -29,7 +24,7 @@ app.get("/health", (req, res) => {
         status: "healthy",
         message: "Server is running successfully",
         timestamp: new Date().toISOString(),
-        uptime: process.uptime()
+        uptime: process.uptime(),
     });
 });
 
@@ -38,7 +33,7 @@ app.get("/", (req, res) => {
     res.status(200).json({
         success: true,
         message: "Backend API is running",
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
     });
 });
 
